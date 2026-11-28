@@ -94,20 +94,6 @@ The app will open in your browser at `http://localhost:8501`.
 
 ---
 
-## ☁️ Deploying on Streamlit Community Cloud
-
-Because Streamlit Community Cloud runs in a remote container without access to `localhost:11434`, configure a cloud LLM API key in your app settings:
-
-1. Push your repository (`app.py`, `backend.py`, and `requirements.txt`) to GitHub.
-2. Open [share.streamlit.io](https://share.streamlit.io), click **New app**, select your repository, and set the main file path to `app.py`.
-3. Open **App Settings → Secrets** and add your cloud provider API key in TOML format (for example, using Groq or Google Gemini):
-   ```toml
-   GROQ_API_KEY = "gsk_your_api_key_here"
-   ```
-4. Save and reboot the app. `backend.py` will detect the secret automatically and route inference through the cloud API.
-
----
-
 ## 🔮 Future Enhancements
 
 - **Persistent Database Storage:** Replace `InMemorySaver` with `SqliteSaver` or `PostgresSaver` so chat histories persist across server restarts.
